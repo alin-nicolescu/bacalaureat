@@ -1,7 +1,11 @@
 .chart,.subject-chart { container-type:inline-size; }
     .pie-layout { --pie-size:clamp(160px,32cqi,320px); display:grid;
       grid-template-columns:var(--pie-size) minmax(0,1fr); align-items:center; gap:24px; }
-    .pie-disc { width:var(--pie-size); max-width:100%; aspect-ratio:1; border-radius:50%; box-shadow:inset 0 0 0 1px var(--line); }
+    .pie-disc { position:relative; width:min(var(--pie-size),100%); aspect-ratio:1;
+      border-radius:50%; overflow:hidden; }
+    .pie-divider { position:absolute; inset:0; transform:rotate(var(--pie-angle)); }
+    .pie-divider::before { content:""; position:absolute; top:0; left:calc(50% - 1px);
+      width:2px; height:50%; background:#fff; }
     .legend { display:grid; gap:5px; }
     .legend-row { display:grid; grid-template-columns:10px 1fr auto; align-items:center; gap:7px; color:var(--muted); font-size:.85rem; }
     .legend-row strong { color:var(--text); }

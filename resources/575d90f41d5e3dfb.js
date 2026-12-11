@@ -1,4 +1,7 @@
-const distributionColors=["Blue","Orange","Green","Red","Gold","Purple","Cyan","Teal","Gray","Navy"];
+const distributionColors=[
+  "#4943A9","#E6B525","#607C2A","#BC382A","#9291DB",
+  "#653421","#B8CF58","#E5721F","#F29180","#FAE2AC",
+];
 const distributionObserver=typeof IntersectionObserver==="undefined"?null:new IntersectionObserver(entries=>{
   entries.forEach(({target,isIntersecting})=>{if(isIntersecting){distributionObserver.unobserve(target);target.drawDistribution();}});
 },{rootMargin:"250px"});
@@ -22,9 +25,17 @@ function distributionChart(values,mode){
   chart.className="pie-layout";
   const disc=document.createElement("div"),legend=document.createElement("div");
   disc.className="pie-disc";legend.className="legend";
-  let cursor=0;const stops=[],positive=values.filter(item=>item.value>0);
-  positive.forEach((item,index)=>{
-    const end=index===positive.length-1?100:cursor+item.value;
+  const slices=values.filter(item=>item.value>=1);
+  const visibleTotal=slices.reduce((sum,item)=>sum+item.value,0);
+  let cursor=0;const stops=[];
+  slices.forEach((item,index)=>{
+    if(slices.length>1){
+      const divider=document.createElement("span");
+      divider.className="pie-divider";
+      divider.style.setProperty("--pie-angle",`${cursor * 3.6}deg`);
+      disc.append(divider);
+    }
+    const end=index===slices.length-1?100:cursor+100*item.value/visibleTotal;
     stops.push(`${item.color} ${cursor}% ${end}%`);cursor=end;
   });
   values.forEach(item=>{
